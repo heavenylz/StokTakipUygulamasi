@@ -41,7 +41,7 @@ internal sealed class BentoDashboard : Form
         UiLayout.Add(footer,UiLayout.Button("Kısayollar",ShowShortcuts),1,0,margin:new Padding(6,7,6,7));
         UiLayout.Add(footer,UiLayout.Button("Oturumu kapat",()=>{if(Ui.Confirm("Oturum kapatılsın mı?")){SignOut=true;Close();}}),2,0,margin:new Padding(6,7,6,7));
         UiLayout.Add(footer,UiLayout.Button("Çıkış",Close),3,0,margin:new Padding(6,7,0,7));UiLayout.Add(root,footer,0,4);
-        Shown+=(_,_)=>Ui.Safe(RefreshSummary);Activated+=(_,_)=>Ui.Safe(RefreshSummary);
+        Shown+=(_,_)=>Ui.Safe(RefreshSummary);Activated+=(_,_)=>{if(!IsDisposed)Ui.Safe(RefreshSummary);};
         KeyDown+=(_,e)=>{if(shortcuts.TryGetValue(e.KeyCode,out var action)&&e.Modifiers==Keys.None){e.SuppressKeyPress=true;Open(action);}else if(e.KeyCode==Keys.F5){e.SuppressKeyPress=true;Ui.Safe(RefreshSummary);}else if(e.KeyCode==Keys.F1){e.SuppressKeyPress=true;ShowShortcuts();}};
         if(Theme.Motion){foreach(var card in cards)card.RevealFrom(0);Shown+=(_,_)=>Theme.Animate(this,850,t=>{for(int i=0;i<cards.Count;i++)cards[i].RevealFrom(Math.Clamp(t*1.65-i*.085,0,1));});}
     }

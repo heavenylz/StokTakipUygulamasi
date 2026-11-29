@@ -12,7 +12,10 @@ internal sealed class frmGiris:Form
 }
 internal sealed class SplashSurface:Panel
 {
-    internal double Progress{get;set;} internal double Reveal{get;set;}=1;
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+    internal double Progress{get;set;}
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+    internal double Reveal{get;set;}=1;
     internal SplashSurface(){BackColor=Theme.Background;DoubleBuffered=true;}
     protected override void OnPaint(PaintEventArgs e){base.OnPaint(e);var g=e.Graphics;g.SmoothingMode=System.Drawing.Drawing2D.SmoothingMode.AntiAlias;float x=Width/2f,y=Height/2f-32;double alpha=Reveal*Math.Min(1,Progress*4);using var ring=new Pen(Theme.Mix(Theme.Background,Theme.Accent,alpha),2.5f);using var dim=new Pen(Theme.Mix(Theme.Background,Theme.Border,Reveal),2);g.DrawEllipse(dim,x-32,y-76,64,64);g.DrawArc(ring,x-32,y-76,64,64,-90+(float)(Progress*300),85+(float)(Progress*180));using var font=new Font("Segoe UI",23,FontStyle.Bold);using var small=new Font("Segoe UI",10);using var fmt=new StringFormat{Alignment=StringAlignment.Center,LineAlignment=StringAlignment.Center};var r=new RectangleF(0,y+5,Width,52);for(int i=1;i<=4;i++){using var glow=new SolidBrush(Color.FromArgb((int)(20*alpha),Theme.Accent));g.DrawString("STOK TAKİP",font,glow,new RectangleF(r.X-i,r.Y,r.Width+2*i,r.Height),fmt);}using var text=new SolidBrush(Theme.Mix(Theme.Background,Theme.Text,alpha));g.DrawString("STOK TAKİP",font,text,r,fmt);using var muted=new SolidBrush(Theme.Mix(Theme.Background,Theme.Muted,Reveal*Math.Clamp((Progress-.15)*3,0,1)));g.DrawString("Çalışma alanı hazırlanıyor",small,muted,new RectangleF(0,y+65,Width,25),fmt);float w=Width*.48f;using var track=new SolidBrush(Theme.Mix(Theme.Background,Theme.Border,Reveal));using var bar=new SolidBrush(Theme.Mix(Theme.Background,Theme.Accent,Reveal));g.FillRectangle(track,x-w/2,y+108,w,3);g.FillRectangle(bar,x-w/2,y+108,(float)(w*Progress),3);}
 }

@@ -16,7 +16,7 @@ internal sealed class DeveloperBadge : Button
         SetStyle(ControlStyles.UserPaint|ControlStyles.OptimizedDoubleBuffer|ControlStyles.ResizeRedraw,true);
         Click+=(_,_)=>Ui.Safe(()=>Process.Start(new ProcessStartInfo("https://github.com/heavenylz"){UseShellExecute=true}));
         MouseEnter+=(_,_)=>{hovered=true;Invalidate();}; MouseLeave+=(_,_)=>{hovered=false;Invalidate();};
-        HandleCreated+=async (_,_)=>await LoadAvatar();
+        HandleCreated+=async (_,_)=>{if(!Ui.TestMode)await LoadAvatar();};
     }
     async Task LoadAvatar()
     {

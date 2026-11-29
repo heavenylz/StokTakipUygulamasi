@@ -1,4 +1,4 @@
-# Stok Takip Uygulaması — v4.0.0
+# Stok Takip Uygulaması — v5.0.0
 
 C# ve Windows Forms ile hazırlanmış çevrimdışı stok ve satış takip uygulaması. MEB Yazılım Projesi 11–12 ders materyalinin 59–105. sayfalarındaki işlevsel gereksinimlerden esinlenilerek sıfırdan uygulanmıştır. Kaynak kitaptaki kod, resim veya ikonlar paketlenmemiştir. Bu sürüm MagicBento şablonundan esinlenen yerel Windows Forms kontrol paneli, mor spotlight ve etkileşimli kartlar sunar. Veritabanı ve işlem mantığı v1.0 ile aynıdır.
 
@@ -68,3 +68,7 @@ Kaynak: MEB, *Yazılım Projesi 11–12 Ders Materyali*, 2. öğrenme birimi, s.
 - Satışta ürün arama, çift tıklamayla sepete ekleme, tekrar eklemede miktar artırma, müşteri seçim penceresi, satış öncesi onay ve taslak silme uyarısı.
 - Girişte şifre göster/gizle, panelden oturum kapatma ve yeniden giriş.
 - Veritabanı dosyası ve şema değişmedi. Yeni NuGet bağımlılığı yok. SQL testleri Windows GUI testi değildir; Windows üzerinde derleme ve kullanıcı akışı kontrolü gerekir.
+
+## v5.0 — Stabilite güncellemesi
+
+[Değişiklikler](CHANGELOG-v5.md). Windows Actions derlemesi ve gerçek C# regresyon testi başarılı olmadan hotfix kararlı Release olarak yayımlanmaz. Hata günlüğü: `%LOCALAPPDATA%\StokTakipUygulamasi\errors.log`. Önce uygulamayı kapatıp mevcut veritabanını yedekleyin.

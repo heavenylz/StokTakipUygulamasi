@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <RootNamespace>StokTakipUygulamasi</RootNamespace><AssemblyName>StokTakipUygulamasi</AssemblyName><Version>4.0.0</Version><Authors>heavenylz</Authors><Copyright>© 2026 heavenylz</Copyright><RepositoryUrl>https://github.com/heavenylz</RepositoryUrl>
+    <RootNamespace>StokTakipUygulamasi</RootNamespace><AssemblyName>StokTakipUygulamasi</AssemblyName><Version>5.0.0</Version><Authors>heavenylz</Authors><Copyright>© 2026 heavenylz</Copyright><RepositoryUrl>https://github.com/heavenylz/StokTakipUygulamasi</RepositoryUrl><NuGetAuditMode>all</NuGetAuditMode><WarningsAsErrors>$(WarningsAsErrors);NU1903;NU1904;WFO1000</WarningsAsErrors>
   </PropertyGroup>
-  <ItemGroup><PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.0" /><EmbeddedResource Include="schema.sql" /></ItemGroup>
+  <ItemGroup><PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.13" /><PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" /><EmbeddedResource Include="schema.sql" /></ItemGroup>
 </Project>
