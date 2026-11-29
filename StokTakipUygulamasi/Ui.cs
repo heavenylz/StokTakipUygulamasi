@@ -13,7 +13,7 @@ internal static class Ui
     {
         // Log the exception type and stack, not user-entered values, credentials or SQL parameters.
         try{var dir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"StokTakipUygulamasi");Directory.CreateDirectory(dir);var path=Path.Combine(dir,"errors.log");if(File.Exists(path)&&new FileInfo(path).Length>1_000_000)File.Move(path,path+".old",true);File.AppendAllText(path,$"{DateTime.Now:O} {ex.GetType().Name} {(ex is Microsoft.Data.Sqlite.SqliteException sx?sx.SqliteExtendedErrorCode:0)}\n{ex.StackTrace}\n");}catch{}
-        var message=ex is Microsoft.Data.Sqlite.SqliteException se?se.SqliteExtendedErrorCode switch{2067 or 1555=>"Bu bilgi zaten kayıtlı.",787 or 1811=>"Bu kayıt başka kayıtlar tarafından kullanılıyor; silinemez.",275=>"Girilen değer geçersiz veya izin verilen sınırın dışında.",_ when se.SqliteErrorCode==5 or 6=>"Veritabanı şu anda meşgul. Lütfen tekrar deneyiniz.",_=>"Veritabanı işlemi tamamlanamadı. Hata kodu: "+se.SqliteExtendedErrorCode}:ex.Message;
+        var message=ex is Microsoft.Data.Sqlite.SqliteException se?se.SqliteExtendedErrorCode switch{2067 or 1555=>"Bu bilgi zaten kayıtlı.",787 or 1811=>"Bu kayıt başka kayıtlar tarafından kullanılıyor; silinemez.",275=>"Girilen değer geçersiz veya izin verilen sınırın dışında.",_ when se.SqliteErrorCode is 5 or 6=>"Veritabanı şu anda meşgul. Lütfen tekrar deneyiniz.",_=>"Veritabanı işlemi tamamlanamadı. Hata kodu: "+se.SqliteExtendedErrorCode}:ex.Message;
         MessageBox.Show(message,title,MessageBoxButtons.OK,MessageBoxIcon.Warning);
     }
     internal static void Info(string s){if(!TestMode)MessageBox.Show(s,"Bilgi",MessageBoxButtons.OK,MessageBoxIcon.Information);}
